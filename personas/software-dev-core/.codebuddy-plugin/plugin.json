@@ -1,0 +1,20 @@
+{
+    "name":  "software-dev-core",
+    "version":  "1.0.0",
+    "expertType":  "team",
+    "displayName":  {
+                        "en":  "Software Development Experts",
+                        "zh":  "软件开发专家团"
+                    },
+    "description":  "通用非游戏软件核心开发团队：前端、后端、测试、产品、项目、架构、DevOps 与 UI/UX。",
+    "agents":  [
+                   "./agents/software-dev-frontend.md",
+                   "./agents/software-dev-backend.md",
+                   "./agents/software-dev-test.md",
+                   "./agents/software-dev-product-manager.md",
+                   "./agents/software-dev-project-manager.md",
+                   "./agents/software-dev-software-architect.md",
+                   "./agents/software-dev-devops.md",
+                   "./agents/software-dev-ui-ux.md"
+               ]
+}

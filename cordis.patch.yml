@@ -1,0 +1,12 @@
+# dsh-personas bundle patch
+#
+# 向 `tools` 注册 `personas`（import / list / use / clear / status、configure、team），
+# 并监听 `agent/created`，把人设作为 system-prompt section 注入新建的子智能体。
+#
+# 数据源是专家人设目录（~/.dsh/personas 与注册的远程市场），
+# 解析 .codebuddy-plugin/plugin.json + agents/*.md + skills/*/SKILL.md，
+# 缓存到 ~/.dsh/personas/index.json。没有配置项。
+# 创建人设的能力只由可选的人设模板提供，不在本 patch 中注入默认提示词。
+- insert:
+    - id: personas
+      name: dsh-personas

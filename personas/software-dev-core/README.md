@@ -1,0 +1,7 @@
+# Software Development Core
+
+Eight DSH personas for general non-game software. Six prompts adapt roles from [wshobson/agents](https://github.com/wshobson/agents): frontend (`plugins/multi-platform-apps/agents/frontend-developer.md`), backend (`plugins/backend-development/agents/backend-architect.md`), test (`plugins/unit-testing/agents/test-automator.md`), UI/UX (`plugins/multi-platform-apps/agents/ui-ux-designer.md`), architecture review (`plugins/comprehensive-review/agents/architect-review.md`), and CI/CD operations (`plugins/cicd-automation/agents/deployment-engineer.md`). The upstream MIT license and copyright attribution for those adapted prompts are included in [LICENSES-wshobson-agents-MIT.txt](LICENSES-wshobson-agents-MIT.txt); the upstream license text is available at [wshobson/agents LICENSE](https://github.com/wshobson/agents/blob/main/LICENSE).
+
+The product-manager and project-manager prompts are original DSH-authored additions; the researched catalog had no dedicated roles for those positions. The software-architect prompt is a separately authored synthesis using architecture-review concepts, not a verbatim upstream role. Do not mistake the backend architect source role for the cross-system software architect prompt.
+
+Role boundaries are explicit: product manager owns value/scope, project manager owns delivery coordination, architect owns cross-cutting technical design, and implementation/test/DevOps/UI-UX roles own their specialties. Game development is out of scope and routed to the separate game-dev team.

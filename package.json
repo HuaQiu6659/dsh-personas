@@ -1,0 +1,42 @@
+{
+  "name": "dsh-personas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "导入专家人设并把选中人设作为系统提示词段落注入子智能体，贯穿其整个生命周期。",
+  "exports": {
+    ".": "./src/host/index.js",
+    "./client": "./lib/client.js",
+    "./workbuddy": "./src/host/workbuddy.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib/client.js",
+    "scripts",
+    "cordis.patch.yml",
+    "test",
+    "README.md"
+  ],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.5"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-api-remotes"
+      ],
+      "external": []
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test --test-isolation=none --test-timeout=60000 test/*.test.mjs"
+  },
+  "license": "MIT"
+}

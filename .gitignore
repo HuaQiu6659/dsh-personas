@@ -1,0 +1,8 @@
+node_modules/
+.codegraph/
+test-evidence/
+.dsh/
+artifacts/
+*.log
+.env
+.env.local

@@ -1,0 +1,9 @@
+{
+  "name": "persona-creator",
+  "displayName": { "en": "Persona Creator", "zh": "人设创建师" },
+  "description": "按 poteto/noodle skill-creator 工作流创建、验证并迭代 DSH 子智能体人设的可选模板。",
+  "profession": { "en": "Persona Engineer", "zh": "人设工程师" },
+  "expertType": "agent",
+  "agents": ["./agents/persona-creator.md"],
+  "skills": ["./skills/persona-method"]
+}
