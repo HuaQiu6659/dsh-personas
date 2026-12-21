@@ -509,51 +509,60 @@ export function personaText(persona) {
 }
 
 /**
- * 把技能按 runtime 来源登记进 agent 自己的 ctx；返回撤销函数。
- * ctx.skills 不可用时登记跳过并记日志，不冒泡。
- */
-function registerSkills(ctx, skills, personaId) {
-  if (skills.length === 0) return () => {};
-  const registry = readOptional(ctx, 'skills');
-  if (registry?.register === undefined) {
-    ctx.logger?.warn?.(`[dsh-personas] 人设 ${personaId} 带 ${skills.length} 个技能，但 ctx.skills 不可用，技能登记跳过`);
-    return () => {};
-  }
-  const disposers = [];
-  for (const skill of skills) {
-    const disposer = registry.register({
-      name: skill.name,
-      description: skill.description,
-      content: skill.content,
-      path: join(skill.dir, 'SKILL.md'),
-      source: 'runtime',
-      resourceBase: { kind: 'directory', path: skill.dir },
-      invocation: { modelInvocable: true, userInvocable: skill.userInvocable !== false },
-    });
-    if (typeof disposer === 'function') disposers.push(disposer);
-  }
-  return () => {
-    for (const disposer of disposers.reverse()) {
-      try { disposer(); } catch { /* ignore */ }
-    }
-  };
-}
-
-/**
  * 在 ctx 里按 allow 名单遮蔽技能：注册白名单技能 + 同名 `skill` 工具压掉全局目录。
- * allow 不是数组（未配置）时不遮蔽：子智能体看到会话全部技能根，包自带技能一并登记。
  * @returns {Function} disposer，撤销全部注册。
  */
 function maskSkills(ctx, persona, defineTool) {
-  const own = Array.isArray(persona.skills) ? persona.skills : [];
-  if (!Array.isArray(persona.allow)) return registerSkills(ctx, own, persona.id);
+  if (!Array.isArray(persona.allow)) {
+    const skills = Array.isArray(persona.skills) ? persona.skills : [];
+    if (skills.length === 0) return () => {};
+    const registry = readOptional(ctx, 'skills');
+    if (registry?.register === undefined) {
+      ctx.logger?.warn?.(`[dsh-personas] 人设 ${persona.id} 带 ${skills.length} 个自带技能，但 ctx.skills 不可用，技能登记跳过`);
+      return () => {};
+    }
+    const disposers = [];
+    for (const skill of skills) {
+      const disposer = registry.register({
+        name: skill.name,
+        description: skill.description,
+        content: skill.content,
+        path: join(skill.dir, 'SKILL.md'),
+        source: 'runtime',
+        resourceBase: { kind: 'directory', path: skill.dir },
+        invocation: { modelInvocable: true, userInvocable: skill.userInvocable !== false },
+      });
+      if (typeof disposer === 'function') disposers.push(disposer);
+    }
+    return () => {
+      for (const disposer of disposers.reverse()) {
+        try { disposer(); } catch { /* ignore */ }
+      }
+    };
+  }
   const skills = selectedSkills(persona);
   const allow = skills.map(skill => skill.name);
   if (typeof defineTool !== 'function') {
     ctx.logger?.warn?.(`[dsh-personas] 人设 ${persona.id} 带 ${allow.length} 个技能，但 defineTool 不可用，技能遮蔽跳过`);
     return () => {};
   }
-  const disposers = [registerSkills(ctx, skills, persona.id)];
+  const disposers = [];
+  const registry = readOptional(ctx, 'skills');
+  if (registry?.register !== undefined) {
+    for (const skill of skills) {
+      if (!allow.includes(skill.name)) continue;
+      const disposer = registry.register({
+        name: skill.name,
+        description: skill.description,
+        content: skill.content,
+        path: join(skill.dir, 'SKILL.md'),
+        source: 'runtime',
+        resourceBase: { kind: 'directory', path: skill.dir },
+        invocation: { modelInvocable: true, userInvocable: skill.userInvocable !== false },
+      });
+      if (typeof disposer === 'function') disposers.push(disposer);
+    }
+  }
   // 遮蔽全局 skill 工具即压掉全局 catalog（dsh-tool-skill 只在自身工具可见时
   // 发布目录），子智能体只看到 allow 名单。
   const tools = readOptional(ctx, 'tools');
